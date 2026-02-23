@@ -83,6 +83,74 @@ app.get("/students",(req,res)=>{
     res.status(200).json(students);
 })
 
+app.get("/students/topper",(req,res)=>{
+    let len=students.length;
+    if(len==0){
+        res.status(404).send("404 NOT FOUND")
+    }
+    else{
+        let max=0
+        let student=students[0]
+        for(let i of students){
+            if(i.cgpa>max){
+                max=i.cgpa
+                student=i
+            }
+        }
+        res.status(200).json(student)
+    }
+})
+
+app.get("/students/average",(req,res)=>{
+    let total=0;
+    for(let i of students){
+        total+=i.cgpa
+    }
+    let len=students.length;
+    let avg=total/len
+    res.status(200).send(avg);
+})
+
+app.get("/students/count",(req,res)=>{
+    res.status(200).send(students.length);
+})
+
+app.get("/students/:id",(req,res)=>{
+    let reqId=req.params.id;
+    let student={}
+    let found=false;
+    for(let i of students){
+        if(i.id==reqId){
+            student=i;
+            found=true;
+        }
+    }
+    if(found){
+        res.status(200).json(student);
+    }
+    else{
+        res.status(404).send("404 NOT FOUND");
+    }
+})
+
+app.get("/students/branch/:branch",(req,res)=>{
+    let reqBranch=req.params.branch;
+    let studentArr=[];
+    for(let i of students){
+        if(i.branch===reqBranch){
+            studentArr.push(i)
+        }
+    }
+    let len=studentArr.length
+    if(len==0){
+        res.status(404).send("404 NOT FOUND")
+    }
+    else{
+        res.status(200).json(studentArr)
+    }
+})
+
 app.listen(3000, () => {
   console.log("Server started on port 3000");
 });
+ 
